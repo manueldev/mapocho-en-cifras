@@ -117,7 +117,6 @@ const strip = document.querySelector('.phases');
 const previous = document.querySelector('#previous-stage');
 const next = document.querySelector('#next-stage');
 const preview = document.querySelector('#preview');
-const unit = document.querySelector('.unit');
 
 let activePhase;
 let elapsed = livePosition();
@@ -163,7 +162,6 @@ function showPhase(phase) {
   centerStage();
   state.textContent = projection ? 'Proyección' : 'Reconstrucción';
   document.querySelector('#description').textContent = projection ? 'Total estimado con proyección, ' : 'Volumen estimado, ';
-  unit.textContent = projection ? 'litros estimados en total' : 'litros acumulados de agua contaminada';
   const source = document.getElementById(stage.source);
   if (preview.dataset.source !== source.id) {
     const article = source.closest('.news').cloneNode(true);
