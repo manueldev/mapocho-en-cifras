@@ -80,7 +80,6 @@ main {
   grid-template-rows: 1fr auto;
 }
 .scene {
-  --print: url("assets/mapocho.webp");
   z-index: 1;
   display: flex;
   flex-flow: column;
@@ -88,14 +87,6 @@ main {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-}
-.scene::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: var(--print) center top / auto 160%;
-  mask-image: linear-gradient(#000a 22%, transparent 52%);
 }
 .coverage {
   position: relative;
@@ -110,15 +101,23 @@ main {
 }
 .landscape img {
   display: block;
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  height: min(188%, 66vw);
-  min-width: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 56%;
-  mask-image: linear-gradient(transparent, #000 20%);
+  object-position: center 8%;
+  mask-image: linear-gradient(#0001 0%, #0002 35%, #0005 50%, #000 70%);
+}
+@media (max-aspect-ratio: 1/1) {
+  .landscape { top: 57%; }
+  .landscape img {
+    object-position: 44% center;
+    mask-image: linear-gradient(transparent, #000 55%);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) and (max-height: 44rem) {
+  .landscape { top: 65%; }
+  .landscape img { object-position: center 25%; }
 }
 
 header, nav {
@@ -508,7 +507,6 @@ tr > :last-child { text-align: right; padding-left: .5rem; }
   .status, #clock { font-size: .93rem; }
   .reading { margin-top: 3svh; }
   #litres { font-size: min(18.3vw, 21.5svh); }
-  .landscape img { height: min(176%, 65vw); }
 }
 
 @media (max-width: 58rem) {
@@ -521,7 +519,6 @@ tr > :last-child { text-align: right; padding-left: .5rem; }
   .timeline { grid-row: 1; grid-column: 1 / -1; }
   .player { padding-top: 1.45rem; padding-bottom: calc(1.45rem + env(safe-area-inset-bottom)); }
   .reading { margin-top: clamp(1.5rem, 6svh, 5rem); }
-  .landscape img { height: min(160%, 65vw); }
 }
 
 @media (max-width: 39rem) {
@@ -540,7 +537,6 @@ tr > :last-child { text-align: right; padding-left: .5rem; }
   #litres { font-size: 21vw; margin: .07em 0 .185em; }
   .unit { font-size: clamp(1.32rem, 6.15vw, 1.82rem); }
   .coverage { min-height: 10rem; }
-  .landscape img { height: min(142%, 65vw); }
   .controls { gap: 1rem .55rem; grid-template-columns: auto auto auto; justify-content: space-between; }
   .status, #clock, .speed { font-size: .875rem; }
   .status { gap: .4rem; }
@@ -579,21 +575,10 @@ tr > :last-child { text-align: right; padding-left: .5rem; }
   .player { padding-top: 1rem; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
 }
 
-@media (max-aspect-ratio: 4/5) and (min-height: 47rem) {
-  .scene { --print: url("assets/mapocho-movil.webp"); }
-  .scene::before { background-size: auto 215%; }
-  .landscape img {
-    height: min(130%, 148vw);
-    object-position: center 25%;
-    mask-image: linear-gradient(transparent, #000 23%);
-  }
-}
-
 @media (min-aspect-ratio: 5/3) and (min-width: 58.01rem) {
   .reading { margin-top: .5svh; }
   .attribution { margin-top: .6rem; }
   .player { padding-block: 2.6svh; }
-  .landscape img { height: 196%; }
 }
 
 @media (max-height: 44rem) and (max-width: 37rem) {
@@ -610,7 +595,6 @@ tr > :last-child { text-align: right; padding-left: .5rem; }
   .reading { margin-top: .3rem; }
   .player { padding-top: 1rem; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
   .coverage { min-height: 10rem; }
-  .landscape img { height: 183%; }
 }
 
 @media (max-height: 38rem) and (min-width: 35rem) {
@@ -659,15 +643,9 @@ tr > :last-child { text-align: right; padding-left: .5rem; }
   .speed { padding-inline: .35rem; }
 }
 
-@media (min-aspect-ratio: 19/10), (max-height: 42rem) and (min-width: 35rem) {
-  .scene { --print: url("assets/mapocho-panoramico.webp"); }
-  .landscape img { height: min(213%, 41vw); }
-}
-
 @media (max-height: 22rem) and (min-width: 35rem) {
   #litres { font-size: 20svh; }
   .player { padding-block: .35rem; }
-  .landscape img { height: 180%; }
 }
 
 #litres.long { font-size: min(16vw, 19svh); }

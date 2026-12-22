@@ -7,30 +7,16 @@
   <title>Río Mapocho · El derrame de Los Bronces en litros</title>
   <meta name="description" content="El derrame de Los Bronces al estero San Francisco, afluente del Mapocho. Explora tres períodos de descargas desde noviembre de 2026 y la proyección del caudal observado el 21 de diciembre.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .scene::before, .landscape img { filter: url(#river-palette); }
-  </style>
+  <link rel="stylesheet" href="style.css?v=rio-r">
   <script src="counter.js?v=20261222-3" defer></script>
 </head>
 <body>
-  <svg aria-hidden="true" style="position:absolute;width:0;height:0">
-    <defs>
-      <!-- La misma paleta de impresión para los tres encuadres. -->
-      <filter id="river-palette" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-        <feColorMatrix values=".862 .114 -.137 0 .113
-                               .211 .429  .471 0 -.073
-                              -.052 .415  .541 0 .177
-                                  0    0     0 1    0"/>
-        <feComponentTransfer>
-          <feFuncR type="table" tableValues="0 .26 .55 .77 1"/>
-          <feFuncG type="table" tableValues="0 .24 .41 .69 1"/>
-        </feComponentTransfer>
-      </filter>
-    </defs>
-  </svg>
   <main>
     <section class="scene" aria-labelledby="title">
+      <picture class="landscape" aria-hidden="true">
+        <source type="image/webp" srcset="assets/rio-r-960.webp 960w, assets/rio-r-1920.webp 1920w" sizes="100vw">
+        <img src="assets/rio-r.jpg" alt="" fetchpriority="high">
+      </picture>
       <header>
         <nav aria-label="Información del derrame">
           <button type="button" class="about" data-dialog="method" aria-label="Cómo se calcula" aria-haspopup="dialog">
@@ -66,11 +52,6 @@
 
       <div class="coverage">
         <aside id="preview" aria-label="Fuente de la etapa" aria-live="polite"></aside>
-        <picture class="landscape" aria-hidden="true">
-          <source media="(min-aspect-ratio: 19/10), (max-height: 42rem) and (min-width: 35rem)" srcset="assets/mapocho-panoramico.webp">
-          <source media="(max-aspect-ratio: 4/5) and (min-height: 47rem)" srcset="assets/mapocho-movil.webp">
-          <img src="assets/mapocho.webp" alt="" fetchpriority="high">
-        </picture>
       </div>
     </section>
 
