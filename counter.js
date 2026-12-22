@@ -1,17 +1,17 @@
 'use strict';
 
-// Tiempos locales del segundo episodio, desde el 19 dic a las 00:15.
+// Tiempos locales del balance de Teletrece, desde el 19 dic a las 00:15.
 const firstEnd = 13 * 3600 + 45 * 60;
 const secondEnd = firstEnd + 4 * 3600;
 const balanceDuration = secondEnd + 20 * 3600;
-// BioBioChile (30 nov a 9 dic) y Teletrece (19 a 20 dic) cubren períodos distintos.
+// El promedio del último tramo del 19 y 20 se obtiene solo del balance de Teletrece.
 const openingBalance = 241_574_400;
-const reportedTotal = openingBalance + 71_600_000;
+const teletreceVolume = 71_600_000;
 const firstRate = 608;
 const secondRate = 594;
-const firstVolume = openingBalance + firstEnd * firstRate;
+const firstVolume = firstEnd * firstRate;
 const secondVolume = firstVolume + (secondEnd - firstEnd) * secondRate;
-const lastRate = (reportedTotal - secondVolume) / (balanceDuration - secondEnd);
+const lastRate = (teletreceVolume - secondVolume) / (balanceDuration - secondEnd);
 const historyStart = Date.parse('2026-12-19T00:15:00-03:00');
 // Publicación de ADN Radio, no la hora de inicio de la descarga.
 const projectionEpoch = Date.parse('2026-12-22T11:47:17-03:00');
@@ -20,7 +20,10 @@ const observedRate = 10;
 const day = 86400;
 const initialEpoch = Date.parse('2026-11-30T14:00:00-03:00');
 const initialDuration = 9 * day;
-const decemberStart = initialDuration + 1;
+const trampaStart = initialDuration + 1;
+const trampaDuration = 8.5 * 3600;
+const trampaRate = 50;
+const decemberStart = trampaStart + trampaDuration + 1;
 const projectionStart = decemberStart + balanceDuration + 1;
 
 // Balances diarios con corte a las 14 h. Repartimos el remanente únicamente
@@ -64,6 +67,12 @@ for (const segment of initialSegments) {
   row.insertCell().textContent = flow + (segment.inferred ? ' (supuesto)' : ' (BioBioChile)');
   offset += segment.duration;
 }
+
+stages.push({
+  start: trampaStart, epoch: Date.parse('2026-12-14T09:30:00-03:00'),
+  duration: trampaDuration, rate: trampaRate, flow: trampaRate + ' L/s',
+  source: 'biobio-14', type: 'Caudal estimado'
+});
 
 // Cada cambio de caudal determina tanto el cálculo como su botón de navegación.
 for (const [start, end, rate, type] of [
@@ -318,6 +327,7 @@ document.querySelectorAll('dialog').forEach(panel => {
 
 // Permite enlazar directamente a cada fase sin alterar la reproducción normal.
 function openLinkedPhase() {
+  if (location.hash === '#14-dic') return jump(trampaStart);
   const match = location.hash.match(/^#fase-([0-4])$/);
   if (match) {
     const legacyStarts = [0, decemberStart, decemberStart + firstEnd, decemberStart + secondEnd, projectionStart];

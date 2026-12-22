@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f3f1fb">
   <title>Río Mapocho · El derrame de Los Bronces en litros</title>
-  <meta name="description" content="El derrame de Los Bronces al estero San Francisco, afluente del Mapocho. Explora dos balances de descargas desde noviembre de 2026 y la proyección del caudal observado el 21 de diciembre.">
+  <meta name="description" content="El derrame de Los Bronces al estero San Francisco, afluente del Mapocho. Explora tres períodos de descargas desde noviembre de 2026 y la proyección del caudal observado el 21 de diciembre.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <style>
     .scene::before, .landscape img { filter: url(#river-palette); }
   </style>
-  <script src="counter.js?v=20261222-2" defer></script>
+  <script src="counter.js?v=20261222-3" defer></script>
 </head>
 <body>
   <svg aria-hidden="true" style="position:absolute;width:0;height:0">
@@ -54,7 +54,7 @@
         <h1 id="title">Derrame de Los Bronces</h1>
         <p class="estimate">
           <span class="sr-only" id="description">Volumen estimado de la descarga en el período reconstruido, </span>
-          <span id="litres">313.174.400</span>
+          <span id="litres">314.704.400</span>
           <span class="unit">litros acumulados de agua contaminada</span>
         </p>
         <div class="attribution">
@@ -99,7 +99,7 @@
             </span>
             <time id="clock" title="Hora de Santiago" datetime="2026-12-20T14:00:00-03:00">20 dic 2026 · 14:00:00</time>
           </div>
-          <input type="range" id="seek" min="0" max="913501" step="1" value="913501" aria-label="Posición desde el 30 de noviembre, hora de Santiago">
+          <input type="range" id="seek" min="0" max="944102" step="1" value="944102" aria-label="Posición desde el 30 de noviembre, hora de Santiago">
           <div class="endpoints">
             <span id="start-label">30 nov · 14:00</span>
             <button type="button" id="live" title="Seguir la proyección a la hora actual de Santiago">En vivo</button>
@@ -134,7 +134,7 @@
           </div>
         </div>
       </div>
-      <noscript>Suma de las estimaciones de BioBioChile (30 nov al 9 dic) y Teletrece (19 y 20 dic de 2026). Activa JavaScript para reproducir el contador. <a href="https://www.t13.cl/noticia/reportajes-teletrece/bomba-averiada-filtraciones-muro-superado-relaves-obstruidos-asi-fue-emergencia">Ver el balance de Teletrece</a>.</noscript>
+      <noscript>Suma de las estimaciones de BioBioChile (30 nov al 9 dic y 14 dic) y Teletrece (19 y 20 dic de 2026). Activa JavaScript para reproducir el contador. <a href="https://www.t13.cl/noticia/reportajes-teletrece/bomba-averiada-filtraciones-muro-superado-relaves-obstruidos-asi-fue-emergencia">Ver el balance de Teletrece</a>.</noscript>
     </section>
   </main>
 
@@ -154,7 +154,9 @@
         <tbody id="initial-rates"></tbody>
       </table>
       <p>Tras descontar los cinco promedios publicados del 1 al 6 de diciembre y el episodio del 8 de diciembre, quedan dos intervalos sin un promedio publicado. Asignamos la mitad del volumen restante al período del 30 de noviembre al 1 de diciembre y la otra mitad al del 6 al 7 de diciembre (≈ 114 L/s en ambos).</p>
-      <p>Del 7 a las 14:00 al 8 a las 23:00, el balance indica cero descargas. Desde las 23:00 modelamos 50 L/s durante 12 horas y media. Mantenemos el acumulado hasta el cierre del 9 a las 14:00 y saltamos al 19 de diciembre sin estimar descargas en el intervalo sin datos.</p>
+      <p>Del 7 a las 14:00 al 8 a las 23:00, el balance indica cero descargas. Desde las 23:00 modelamos 50 L/s durante 12 horas y media. Mantenemos el acumulado hasta el cierre del 9 a las 14:00. La barra omite los intervalos sin datos entre el 9, el 14 y el 19 de diciembre.</p>
+      <p><strong>14 de diciembre · Trampa de Piedra</strong></p>
+      <p>Según el reporte de la minera citado por BioBioChile, las filtraciones de los diques llevaron solución neutralizada al estero San Francisco entre las 09:30 y las 18:00. El promedio estimado de 50 L/s durante 30.600 segundos suma <strong>1.530.000 litros</strong> y eleva el acumulado a 243.104.400 litros.</p>
       <p>Las tres etapas del 19 y 20 de diciembre reconstruyen <strong>37 horas y 45 minutos</strong> del derrame de Los Bronces en diciembre de 2026. El caudal real varió a lo largo del período.</p>
       <p>Teletrece estimó que llegaron <strong>71,6 millones de litros</strong> al estero San Francisco, afluente del Mapocho. De ese volumen, unos 66,6 millones correspondían a soluciones mineras sin neutralizar.</p>
       <p>En cada tramo multiplicamos los segundos transcurridos por su caudal medio y sumamos el volumen de los tramos anteriores.</p>
@@ -172,7 +174,7 @@
       <p><strong>Desde el 22 dic · Proyección hasta la hora actual</strong></p>
       <p>Según ADN Radio, la SMA observó una descarga de solución ácida de 10 L/s la mañana del 21 de diciembre. Se desconoce cuánto duró ese caudal. El contador usa el reloj de tu dispositivo y muestra la hora de Santiago. No recibe mediciones en vivo.</p>
       <p>Como la nota no precisa la hora de la inspección, tomamos como referencia su publicación, el <strong>22 de diciembre de 2026 a las 11:47:17</strong>. Multiplicamos los segundos transcurridos desde entonces por 10 L/s. Si ese caudal se mantuviera, cada hora aportaría 36.000 litros.</p>
-      <p>La barra omite el intervalo sin datos entre el cierre del balance y la publicación. A los <strong>313.174.400 litros</strong> de ambos balances (241.574.400 + 71.600.000) se suman los litros proyectados desde la publicación. Tras una hora de proyección, el contador marca 313.210.400 litros.</p>
+      <p>La barra omite el intervalo sin datos entre el cierre del balance y la publicación. A los <strong>314.704.400 litros</strong> de los tres períodos (241.574.400 + 1.530.000 + 71.600.000) se suman los litros proyectados desde la publicación. Tras una hora de proyección, el contador marca 314.740.400 litros.</p>
       <button class="sheet-link" type="button" data-dialog="sources">Consultar las fuentes</button>
     </div>
   </dialog>
@@ -185,7 +187,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
         </button>
       </div>
-      <p>El contador suma dos balances de períodos distintos y una proyección basada en el caudal observado el 21 de diciembre.</p>
+      <p>El contador suma las descargas estimadas de tres períodos distintos y una proyección basada en el caudal observado el 21 de diciembre.</p>
       <ul class="references">
         <li>
           <article class="news">
@@ -194,6 +196,16 @@
               <span class="byline">30 nov al 9 dic · BioBioChile · 22 dic 2026</span>
               <a id="biobio" href="https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/22/desastre-en-lo-barnechea-anglo-american-vertio-241-millones-de-litros-de-solucion-industrial-al-rio.shtml" target="_blank" rel="noopener noreferrer">Desastre en Lo Barnechea: Anglo American vertió 241 millones de litros de solución industrial al río</a>
               <p>BioBioChile revisó cuatro informes de Anglo American y estimó una descarga de 241.574.400 litros entre el 30 de noviembre y el 9 de diciembre.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="news">
+            <img src="assets/fuentes/biobio-14.webp" alt="" width="144" height="100">
+            <div>
+              <span class="byline">14 dic · BioBioChile · 17 dic 2026</span>
+              <a id="biobio-14" href="https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/17/los-bronces-arriesga-clausura-sma-formula-cargo-gravisimo-a-anglo-american-tras-derrame-minero.shtml" target="_blank" rel="noopener noreferrer">Los Bronces arriesga clausura: SMA formula cargo gravísimo a Anglo American tras derrame minero</a>
+              <p>El 14 de diciembre, de 09:30 a 18:00, llegó solución neutralizada al estero San Francisco por filtraciones en Trampa de Piedra. La minera estimó un promedio de 50 L/s.</p>
             </div>
           </article>
         </li>
