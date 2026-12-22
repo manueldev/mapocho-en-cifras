@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3f1fb">
+  <title>Río Mapocho · El derrame de Los Bronces en litros</title>
+  <meta name="description" content="El derrame de Los Bronces al estero San Francisco, afluente del Mapocho. Explora dos balances de descargas desde noviembre de 2026 y la proyección del caudal observado el 21 de diciembre.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .scene::before, .landscape img { filter: url(#river-palette); }
+  </style>
+  <script src="counter.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+    <defs>
+      <!-- La misma paleta de impresión para los tres encuadres. -->
+      <filter id="river-palette" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix values=".862 .114 -.137 0 .113
+                               .211 .429  .471 0 -.073
+                              -.052 .415  .541 0 .177
+                                  0    0     0 1    0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0 .26 .55 .77 1"/>
+          <feFuncG type="table" tableValues="0 .24 .41 .69 1"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+  <main>
+    <section class="scene" aria-labelledby="title">
+      <header>
+        <nav aria-label="Información del derrame">
+          <button type="button" class="about" data-dialog="method" aria-label="Cómo se calcula" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.4"/>
+              <path d="M12 11.5V16"/>
+              <circle cx="12" cy="7.7" r="1.15" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Cómo se calcula</span>
+          </button>
+          <button type="button" class="sources" data-dialog="sources" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 6C8.8 4 5.8 3.6 2 4.7v14c3.8-1.1 6.8-.7 10 1.3 3.2-2 6.2-2.4 10-1.3v-14C18.2 3.6 15.2 4 12 6Zm0 0v14"/>
+            </svg>
+            Fuentes
+          </button>
+        </nav>
+      </header>
+
+      <div class="reading">
+        <h1 id="title">Derrame de Los Bronces</h1>
+        <p class="estimate">
+          <span class="sr-only" id="description">Volumen estimado de la descarga en el período reconstruido, </span>
+          <span id="litres">313.174.400</span>
+          <span class="unit">litros acumulados de agua contaminada</span>
+        </p>
+        <div class="attribution">
+          <button type="button" id="previous-stage" aria-label="Etapa anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="phases" role="group" aria-label="Etapas por caudal y fecha de inicio, hora de Santiago"></div>
+          <button type="button" id="next-stage" aria-label="Etapa siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <div class="coverage">
+        <aside id="preview" aria-label="Fuente de la etapa" aria-live="polite"></aside>
+        <picture class="landscape" aria-hidden="true">
+          <source media="(min-aspect-ratio: 19/10), (max-height: 42rem) and (min-width: 35rem)" srcset="assets/mapocho-panoramico.webp">
+          <source media="(max-aspect-ratio: 4/5) and (min-height: 47rem)" srcset="assets/mapocho-movil.webp">
+          <img src="assets/mapocho.webp" alt="" fetchpriority="high">
+        </picture>
+      </div>
+    </section>
+
+    <section class="player" aria-label="Reconstrucción del derrame y proyección hasta la hora actual de Santiago">
+      <div class="controls">
+        <div class="transport">
+          <button type="button" id="play" class="play" aria-label="Reproducir" title="Reproducir">
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 4.8A1.4 1.4 0 0 1 8.1 3.6l12 7.2a1.4 1.4 0 0 1 0 2.4l-12 7.2A1.4 1.4 0 0 1 6 19.2z"/>
+            </svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="4" width="5" height="16" rx="1"/>
+              <rect x="14" y="4" width="5" height="16" rx="1"/>
+            </svg>
+          </button>
+          <button type="button" id="restart" aria-label="Volver al inicio" title="Volver al inicio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11a8.5 8.5 0 1 1 2 6.6M3.5 5.5V11H9"/></svg>
+          </button>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-top">
+            <span class="status">
+              <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 8v4m5-8v12m5-15v18m5-14v10m5-8v6"/></svg>
+              <span id="state">Reconstrucción</span>
+            </span>
+            <time id="clock" title="Hora de Santiago" datetime="2026-12-20T14:00:00-03:00">20 dic 2026 · 14:00:00</time>
+          </div>
+          <input type="range" id="seek" min="0" max="913501" step="1" value="913501" aria-label="Posición desde el 30 de noviembre, hora de Santiago">
+          <div class="endpoints">
+            <span id="start-label">30 nov · 14:00</span>
+            <button type="button" id="live" title="Seguir la proyección a la hora actual de Santiago">En vivo</button>
+          </div>
+        </div>
+
+        <label class="speed">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.6 18.5a10 10 0 1 1 16.8 0zM12 14l4-5"/>
+            <circle cx="12" cy="14" r="1" fill="currentColor"/>
+          </svg>
+          <span id="speed-label">1×</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <select id="speed" aria-label="Velocidad de reproducción">
+            <option value="1" selected>1× · Tiempo original</option>
+            <option value="60">60× · 1 minuto por segundo</option>
+            <option value="600">600× · 10 minutos por segundo</option>
+            <option value="1800">1.800× · 30 minutos por segundo</option>
+            <option value="3600">3.600× · 1 hora por segundo</option>
+            <option value="7200">7.200× · 2 horas por segundo</option>
+          </select>
+        </label>
+
+        <div class="flow">
+          <svg viewBox="0 0 28 36" aria-hidden="true">
+            <path d="M14 2C11.9 7.8 2.5 15.3 2.5 22a11.5 11.5 0 1 0 23 0C25.5 15.3 16.1 7.8 14 2Z"/>
+            <path d="M8 22a6.2 6.2 0 0 0 5 6"/>
+          </svg>
+          <div>
+            <span class="flow-label">Caudal estimado</span>
+            <strong><span id="rate">458</span> L/s</strong>
+          </div>
+        </div>
+      </div>
+      <noscript>Suma de las estimaciones de BioBioChile (30 nov al 9 dic) y Teletrece (19 y 20 dic de 2026). Activa JavaScript para reproducir el contador. <a href="https://www.t13.cl/noticia/reportajes-teletrece/bomba-averiada-filtraciones-muro-superado-relaves-obstruidos-asi-fue-emergencia">Ver el balance de Teletrece</a>.</noscript>
+    </section>
+  </main>
+
+  <dialog id="method" aria-labelledby="method-title">
+    <div class="sheet">
+      <div class="sheet-top">
+        <h2 id="method-title">Cómo se calcula</h2>
+        <button type="button" class="close" aria-label="Cerrar" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <p>Cada etapa comienza cuando cambia el caudal. Su botón muestra los litros por segundo y la fecha de inicio en Santiago. A 0 L/s el tiempo avanza y el volumen se mantiene.</p>
+      <p>El primer balance reconstruye los <strong>241.574.400 litros</strong> de solución industrial que BioBioChile estima que llegaron al río San Francisco entre el 30 de noviembre y el 9 de diciembre de 2026. La cifra proviene de balances de la minera y está sujeta a verificación por fallas de medición.</p>
+      <p>Los balances diarios de BioBioChile van de las 14:00 a las 14:00 del día siguiente, hora de Santiago. La tabla distingue los caudales publicados de los que estimamos para completar el balance.</p>
+      <table>
+        <thead><tr><th scope="col">Intervalo</th><th scope="col">Caudal</th></tr></thead>
+        <tbody id="initial-rates"></tbody>
+      </table>
+      <p>Tras descontar los cinco promedios publicados del 1 al 6 de diciembre y el episodio del 8 de diciembre, quedan dos intervalos sin un promedio publicado. Asignamos la mitad del volumen restante al período del 30 de noviembre al 1 de diciembre y la otra mitad al del 6 al 7 de diciembre (≈ 114 L/s en ambos).</p>
+      <p>Del 7 a las 14:00 al 8 a las 23:00, el balance indica cero descargas. Desde las 23:00 modelamos 50 L/s durante 12 horas y media. Mantenemos el acumulado hasta el cierre del 9 a las 14:00 y saltamos al 19 de diciembre sin estimar descargas en el intervalo sin datos.</p>
+      <p>Las tres etapas del 19 y 20 de diciembre reconstruyen <strong>37 horas y 45 minutos</strong> del derrame de Los Bronces en diciembre de 2026. El caudal real varió a lo largo del período.</p>
+      <p>Teletrece estimó que llegaron <strong>71,6 millones de litros</strong> al estero San Francisco, afluente del Mapocho. De ese volumen, unos 66,6 millones correspondían a soluciones mineras sin neutralizar.</p>
+      <p>En cada tramo multiplicamos los segundos transcurridos por su caudal medio y sumamos el volumen de los tramos anteriores.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Hora de Santiago</th><th scope="col">Caudal medio</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>19 dic, 00:15 a 14:00</td><td>608 L/s</td></tr>
+          <tr><td>19 dic, 14:00 a 18:00</td><td>594 L/s</td></tr>
+          <tr><td>19 dic, 18:00 al 20 dic, 14:00</td><td>≈ 458 L/s</td></tr>
+        </tbody>
+      </table>
+      <p>Los dos primeros caudales provienen del reportaje. Para las últimas 20 horas dividimos el volumen restante (32.950.400 litros) por 72.000 segundos. Solo redondeamos el caudal al mostrarlo.</p>
+      <p><strong>Desde el 22 dic · Proyección hasta la hora actual</strong></p>
+      <p>Según ADN Radio, la SMA observó una descarga de solución ácida de 10 L/s la mañana del 21 de diciembre. Se desconoce cuánto duró ese caudal. El contador usa el reloj de tu dispositivo y muestra la hora de Santiago. No recibe mediciones en vivo.</p>
+      <p>Como la nota no precisa la hora de la inspección, tomamos como referencia su publicación, el <strong>22 de diciembre de 2026 a las 11:47:17</strong>. Multiplicamos los segundos transcurridos desde entonces por 10 L/s. Si ese caudal se mantuviera, cada hora aportaría 36.000 litros.</p>
+      <p>La barra omite el intervalo sin datos entre el cierre del balance y la publicación. A los <strong>313.174.400 litros</strong> de ambos balances (241.574.400 + 71.600.000) se suman los litros proyectados desde la publicación. Tras una hora de proyección, el contador marca 313.210.400 litros.</p>
+      <button class="sheet-link" type="button" data-dialog="sources">Consultar las fuentes</button>
+    </div>
+  </dialog>
+
+  <dialog id="sources" aria-labelledby="sources-title">
+    <div class="sheet">
+      <div class="sheet-top">
+        <h2 id="sources-title">Fuentes</h2>
+        <button type="button" class="close" autofocus aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <p>El contador suma dos balances de períodos distintos y una proyección basada en el caudal observado el 21 de diciembre.</p>
+      <ul class="references">
+        <li>
+          <article class="news">
+            <img src="assets/fuentes/biobio.webp" alt="" width="144" height="100">
+            <div>
+              <span class="byline">30 nov al 9 dic · BioBioChile · 22 dic 2026</span>
+              <a id="biobio" href="https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/22/desastre-en-lo-barnechea-anglo-american-vertio-241-millones-de-litros-de-solucion-industrial-al-rio.shtml" target="_blank" rel="noopener noreferrer">Desastre en Lo Barnechea: Anglo American vertió 241 millones de litros de solución industrial al río</a>
+              <p>BioBioChile revisó cuatro informes de Anglo American y estimó una descarga de 241.574.400 litros entre el 30 de noviembre y el 9 de diciembre.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="news">
+            <img src="assets/fuentes/adn.webp" alt="" width="144" height="100">
+            <div>
+              <span class="byline">Desde el 22 dic · ADN Radio · 22 dic 2026</span>
+              <a id="adn" href="https://www.adnradio.cl/2026/12/22/sma-revela-que-continuan-las-descargas-en-los-bronces-pese-a-que-anglo-american-informo-su-termino/" target="_blank" rel="noopener noreferrer">SMA revela que continúan las descargas en Los Bronces pese a que Anglo American informó su término</a>
+              <p>La minera anunció el cese el domingo. El lunes 21 por la mañana, la SMA aún observó una descarga de 10 L/s de solución ácida.</p>
+            </div>
+          </article>
+          <button type="button" class="sheet-link" id="simulate">Ver la proyección hasta ahora</button>
+        </li>
+        <li>
+          <article class="news">
+            <img src="assets/fuentes/teletrece.webp" alt="" width="144" height="100">
+            <div>
+              <span class="byline">19 al 20 dic · Reportajes Teletrece · 21 dic 2026</span>
+              <a id="teletrece" href="https://www.t13.cl/noticia/reportajes-teletrece/bomba-averiada-filtraciones-muro-superado-relaves-obstruidos-asi-fue-emergencia" target="_blank" rel="noopener noreferrer">Bomba averiada, filtraciones, un muro superado y relaves obstruidos: Así fueron las 47 horas del último derrame de Anglo American al Mapocho</a>
+              <p>En unas 38 horas se vertieron 71,6 millones de litros al estero San Francisco. El 93 % correspondía a soluciones sin neutralizar.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="news">
+            <img src="assets/fuentes/t13.webp" alt="" width="144" height="100">
+            <div>
+              <span class="byline">T13 · 22 dic 2026</span>
+              <a id="t13" href="https://www.t13.cl/noticia/nacional/sma-confirmo-anglo-american-entrego-informacion-incorrecta-derrames-continuaron-22-12-2026" target="_blank" rel="noopener noreferrer">SMA confirmó que Anglo American "entregó información incorrecta": derrames continuaron hasta el lunes</a>
+              <p>El superintendente informó que la inspección del lunes detectó un caudal de 10 L/s. Es la misma observación que recogió ADN Radio.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="news">
+            <img src="assets/fuentes/la-tercera.webp" alt="" width="144" height="100">
+            <div>
+              <span class="byline">La Tercera · 19 dic 2026</span>
+              <a id="la-tercera" href="https://www.latercera.com/pulso/noticia/tras-nueva-descarga-al-rio-mapocho-sma-solicita-autorizacion-para-paralizar-faneas-en-mina-los-bronces/" target="_blank" rel="noopener noreferrer">Tras nueva descarga al río Mapocho SMA solicita autorización para paralizar faenas en mina Los Bronces</a>
+              <p>La SMA pidió detener las operaciones de la mina tras el aviso inicial de una descarga de 340 L/s. El contador usa los balances posteriores que revisó Teletrece.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="news">
+            <img src="assets/fuentes/mma.webp" alt="" width="144" height="100">
+            <div>
+              <span class="byline">Ministerio del Medio Ambiente · 21 dic 2026</span>
+              <a id="mma" href="https://mma.gob.cl/ministerio-del-medio-ambiente-anuncia-tres-nuevas-medidas-para-evaluar-los-impactos-ambientales-de-las-descargas-del-proyecto-los-bronces-de-anglo-american-sur-s-a/" target="_blank" rel="noopener noreferrer">Ministerio del Medio Ambiente anuncia tres nuevas medidas para evaluar los impactos ambientales de las descargas del proyecto “Los Bronces”, de Anglo American Sur S.A</a>
+              <p>El Ministerio anunció un equipo asesor, un plan de monitoreo de los ecosistemas acuáticos y una evaluación del impacto sobre la biodiversidad del Mapocho.</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <button class="sheet-link" type="button" data-dialog="method">Cómo se calcula el volumen</button>
+    </div>
+  </dialog>
+</body>
+</html>
