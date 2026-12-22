@@ -102,6 +102,7 @@ function estimate(seconds) {
 }
 
 const litres = document.querySelector('#litres');
+const unitLabel = document.querySelector('.unit').textContent;
 const rate = document.querySelector('#rate');
 const seek = document.querySelector('#seek');
 const live = document.querySelector('#live');
@@ -197,7 +198,7 @@ function render(edge) {
       [parts.hour, parts.minute, parts.second].join(':');
     clock.textContent = label;
     clock.dateTime = date.toISOString();
-    seek.setAttribute('aria-valuetext', label + ', ' + volume + (projection ? ' litros estimados en total' : ' litros estimados'));
+    seek.setAttribute('aria-valuetext', label + ', ' + volume + ' ' + unitLabel + (projection ? ' (proyección)' : ' (estimación)'));
   }
 }
 
